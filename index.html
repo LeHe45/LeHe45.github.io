@@ -1,37 +1,130 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="zh-CN">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>LeHe</title>
-  <style>
-    body {
-      margin: 0;
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: linear-gradient(135deg, #f5f7fa, #e8eef7);
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      color: #222;
-      text-align: center;
-    }
-    h1 {
-      margin: 0 0 0.5rem;
-      font-size: 3rem;
-      font-weight: 600;
-    }
-    p {
-      margin: 0;
-      font-size: 1.125rem;
-      color: #555;
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>LeHe · 公开项目与博客</title>
+<meta name="description" content="LeHe 的公开项目：LeHe Music、IP纯度查询、ncmm，附下载地址与 GitHub 仓库。">
+<meta name="theme-color" content="#123a6d">
+<style>
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;color:#fff;background:linear-gradient(180deg,#0c274d 0%,#174a84 34%,#5f9cc9 68%,#dcefff 100%);min-height:100vh;overflow-x:hidden}
+#snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:3}
+.moon{position:fixed;top:34px;right:6vw;width:72px;height:72px;border-radius:50%;background:#fefce8;box-shadow:0 0 52px 18px rgba(254,249,195,.5);z-index:1;animation:glow 4.5s ease-in-out infinite}
+@keyframes glow{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+.hill{position:fixed;left:-18vw;right:-18vw;bottom:-150px;height:250px;border-radius:50% 50% 0 0;background:rgba(255,255,255,.94);z-index:1;pointer-events:none}
+.hill.two{left:28vw;right:-30vw;bottom:-185px;background:rgba(255,255,255,.72)}
+.wrap{position:relative;z-index:2;width:min(1060px,100%);margin:0 auto;padding:22px 18px 90px}
+nav{display:flex;justify-content:space-between;align-items:center;gap:16px;font-size:14px}
+.logo{font-size:22px;font-weight:900;letter-spacing:.02em;color:#fff;text-decoration:none}.logo span{color:#bae6fd}
+.links{display:flex;gap:18px}.links a{color:rgba(255,255,255,.9);text-decoration:none;font-weight:650}
+.hero{padding:76px 0 34px;max-width:760px}
+.eyebrow{font-size:13px;letter-spacing:.22em;opacity:.85;font-weight:750}
+h1{font-family:"Songti SC","STSong",serif;font-size:clamp(44px,9vw,82px);line-height:1.14;margin:16px 0 18px;text-shadow:0 6px 34px rgba(8,35,70,.5)}
+.hero p{font-size:16px;line-height:1.9;opacity:.94;margin:0;max-width:620px}
+.stats{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.stat{background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.42);backdrop-filter:blur(14px);border-radius:18px;padding:13px 18px;min-width:112px}
+.stat b{font-size:24px;display:block}.stat span{font-size:12px;opacity:.85}
+section{margin-top:54px}
+h2{font-family:"Songti SC","STSong",serif;font-size:32px;margin:0 0 8px;text-shadow:0 4px 22px rgba(8,35,70,.45)}
+.lead{opacity:.9;line-height:1.8;margin:0 0 20px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.5);backdrop-filter:blur(16px);border-radius:24px;padding:20px;box-shadow:0 18px 42px rgba(10,42,82,.26);animation:floaty 6s ease-in-out infinite;display:flex;flex-direction:column}
+.card:nth-child(2){animation-delay:-2s}.card:nth-child(3){animation-delay:-4s}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+.row{display:flex;gap:13px;align-items:center}
+.icon{width:56px;height:56px;flex:0 0 56px;border-radius:17px;display:grid;place-items:center;font-weight:900;font-size:21px;background:rgba(255,255,255,.94);color:#174a84;box-shadow:0 10px 24px rgba(10,42,82,.22)}
+.card h3{font-size:20px;margin:0}.meta{font-size:12px;opacity:.86;margin-top:4px;line-height:1.5}
+.card p{font-size:14px;line-height:1.75;opacity:.94;margin:14px 0 18px;flex:1}
+.btns{display:flex;gap:9px}.btns a{flex:1;text-align:center;text-decoration:none;padding:11px 6px;border-radius:999px;font-size:14px;font-weight:850;background:#fff;color:#174a84;transition:transform .18s ease,background .18s ease}
+.btns a:hover{transform:translateY(-2px)}.btns a.ghost{background:rgba(255,255,255,.16);color:#fff;border:1px solid rgba(255,255,255,.58)}
+.posts{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.post{background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.46);backdrop-filter:blur(14px);border-radius:22px;padding:20px}
+.post time{font-size:12px;opacity:.82}.post h3{margin:9px 0 8px;font-size:19px}.post p{margin:0;line-height:1.8;opacity:.92;font-size:14px}
+.about{background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.5);backdrop-filter:blur(16px);border-radius:24px;padding:24px;line-height:1.9}
+.about p{margin:0}
+footer{margin-top:58px;text-align:center;font-size:13px;opacity:.92;line-height:1.9}
+footer a{color:#fff;font-weight:750}
+@media(max-width:820px){.grid,.posts{grid-template-columns:1fr}.hero{padding-top:54px}.links{gap:13px}.moon{width:54px;height:54px;top:76px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
+</style>
 </head>
 <body>
-  <main>
-    <h1>LeHe</h1>
-    <p>lehe.loc.cc</p>
-  </main>
+<div class="moon" aria-hidden="true"></div>
+<div class="hill" aria-hidden="true"></div>
+<div class="hill two" aria-hidden="true"></div>
+<canvas id="snow" aria-hidden="true"></canvas>
+<main class="wrap">
+  <nav>
+    <a class="logo" href="#">LeHe<span>.</span></a>
+    <div class="links"><a href="#projects">项目</a><a href="#posts">文章</a><a href="#about">关于</a></div>
+  </nav>
+
+  <header class="hero">
+    <div class="eyebrow">LEHE · PERSONAL BLOG</div>
+    <h1>雪落下来<br>项目更新了</h1>
+    <p>这里放我制作的公开项目和下载地址，也记录旅行、生活和折腾的过程。能下载的直接下载，源码都在 GitHub。</p>
+    <div class="stats">
+      <div class="stat"><b>3</b><span>公开项目</span></div>
+      <div class="stat"><b>2</b><span>iOS 应用</span></div>
+      <div class="stat"><b>20</b><span>走过的城市</span></div>
+    </div>
+  </header>
+
+  <section id="projects">
+    <h2>公开项目</h2>
+    <p class="lead">最新版本与下载入口都在这里。iOS 应用为未签名 IPA，需要自行签名后安装。</p>
+    <div class="grid">
+      <article class="card">
+        <div class="row"><div class="icon">♪</div><div><h3>LeHe Music</h3><div class="meta">iOS · v1.8.1 build 51<br>未签名 IPA</div></div></div>
+        <p>聚合网易云音乐、QQ 音乐、酷狗音乐的播放器，支持歌单同步、歌词、下载与第三方音源管理。</p>
+        <div class="btns"><a href="https://github.com/LeHe45/LeHe-Music/releases/latest">下载 IPA</a><a class="ghost" href="https://github.com/LeHe45/LeHe-Music">GitHub</a></div>
+      </article>
+
+      <article class="card">
+        <div class="row"><div class="icon">IP</div><div><h3>IP纯度查询</h3><div class="meta">iOS · v2.0 build 155<br>未签名 IPA</div></div></div>
+        <p>多源检测 IP 纯度、机房与代理风险，带 44 站连通性实时测和 AI 服务风险检测。</p>
+        <div class="btns"><a href="https://github.com/LeHe45/IPPurity/releases/latest">下载 IPA</a><a class="ghost" href="https://github.com/LeHe45/IPPurity">GitHub</a></div>
+      </article>
+
+      <article class="card">
+        <div class="row"><div class="icon">N</div><div><h3>ncmm</h3><div class="meta">Python · 公开 Fork<br>网易云任务管理</div></div></div>
+        <p>网易云音乐一站式任务管理系统，包含云贝中心、会员中心、乐迷团与音乐人专项任务。</p>
+        <div class="btns"><a class="ghost" href="https://github.com/LeHe45/ncmm">查看仓库</a></div>
+      </article>
+    </div>
+  </section>
+
+  <section id="posts">
+    <h2>文章</h2>
+    <p class="lead">慢慢写，慢慢更新。</p>
+    <div class="posts">
+      <article class="post"><time>2026-12-16</time><h3>博客开站了</h3><p>lehe.loc.cc 正式启用。以后公开项目、下载地址和更新记录都集中放在这里，不用再到处翻链接。</p></article>
+      <article class="post"><time>旅行记录</time><h3>耗时三年，走过二十座城</h3><p>三年、一千零九十五天、约九千公里。从北京出发，把山河一点点装进口袋。</p></article>
+    </div>
+  </section>
+
+  <section id="about">
+    <h2>关于 LeHe</h2>
+    <div class="about"><p>喜欢旅行、音乐和折腾小工具。做过的项目会公开在这里，能下载的给下载地址，源码放在 GitHub。更新不一定快，但每一版都尽量做到能用、好用。</p></div>
+  </section>
+
+  <footer>
+    LeHe · <a href="https://github.com/LeHe45">GitHub @LeHe45</a><br>
+    lehe.loc.cc
+  </footer>
+</main>
+<script>
+(function(){
+  var canvas=document.getElementById('snow'),ctx=canvas.getContext('2d'),flakes=[],W=0,H=0;
+  var reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function resize(){W=canvas.width=window.innerWidth;H=canvas.height=window.innerHeight;}
+  function make(){var n=Math.min(150,Math.max(60,Math.floor(W/9)));flakes=[];for(var i=0;i<n;i++){flakes.push({x:Math.random()*W,y:Math.random()*H,r:.8+Math.random()*2.6,s:.35+Math.random()*1.15,drift:Math.random()*Math.PI*2,phase:Math.random()*Math.PI*2});}}
+  function draw(t){ctx.clearRect(0,0,W,H);ctx.fillStyle='rgba(255,255,255,.94)';for(var i=0;i<flakes.length;i++){var f=flakes[i];f.y+=f.s;f.x+=Math.sin(t/1400+f.phase)*.35-.12;if(f.y>H+6){f.y=-6;f.x=Math.random()*W;}if(f.x<-6){f.x=W+6;}ctx.beginPath();ctx.arc(f.x,f.y,f.r,0,Math.PI*2);ctx.fill();}requestAnimationFrame(draw);}
+  resize();make();window.addEventListener('resize',function(){resize();make();});
+  if(!reduced){requestAnimationFrame(draw);}else{draw(0);}
+})();
+</script>
 </body>
 </html>
