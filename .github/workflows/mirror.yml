@@ -1,0 +1,25 @@
+name: Mirror Yunlan Muse v0.10.16
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  mirror:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download IPA and latest.json, update site version
+        run: |
+          mkdir -p downloads/yunlan-muse/v0.10.16
+          curl -fL https://github.com/LeHe45/multi-agent-account-manager/releases/download/v0.10.16/account-manager-ios-unsigned.ipa -o downloads/yunlan-muse/v0.10.16/Yunlan-Muse-v0.10.16.ipa
+          curl -fL https://github.com/LeHe45/multi-agent-account-manager/releases/download/v0.10.16/latest.json -o downloads/yunlan-muse/latest.json
+          sed -i 's/0\.10\.15/0.10.16/g' index.html projects/yunlan-muse.html
+          ls -lh downloads/yunlan-muse/v0.10.16/
+          grep -o '0.10.16' index.html projects/yunlan-muse.html | head
+      - name: Commit and push
+        run: |
+          git config user.name github-actions
+          git config user.email github-actions@github.com
+          git add -A
+          git commit -m 'site: update Yunlan Muse to v0.10.16 and mirror IPA' || echo nothing
+          git push
