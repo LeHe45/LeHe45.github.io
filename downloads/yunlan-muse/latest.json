@@ -1,0 +1,32 @@
+{
+  "version": "0.10.16",
+  "notes": "移除设置头像入口，默认使用 Muse 虚拟形象，已创建头像的继续使用创建后的；消息弹窗换定版玻璃样式；性能修复（列表离屏渲染、减少重绘）；额度异常修复；保活额度修复；外点关闭尺寸适配；小一号系统字号适配全机型；各平台版本统一 v0.10.16。下载后通过自签工具覆盖安装。",
+  "pub_date": "2026-12-20T19:45:30Z",
+  "release_page_url": "https://github.com/LeHe45/multi-agent-account-manager/releases/tag/v0.10.16",
+  "platforms": {
+    "macos": {
+      "url": "https://github.com/LeHe45/multi-agent-account-manager/releases/download/v0.10.16/account-manager-macos-universal.app.tar.gz",
+      "sha256": "a9e9245ccf697b2ca525fc954cd8fbe8dea8a93944fc495d94767ac040a4995e",
+      "filename": "account-manager-macos-universal.app.tar.gz",
+      "size": 68300637
+    },
+    "windows": {
+      "url": "https://github.com/LeHe45/multi-agent-account-manager/releases/download/v0.10.16/account-manager-windows-x64-setup.exe",
+      "sha256": "3535328cd48e094da164564ef282a9170fac8c8ae046b9a87bb702b3260be711",
+      "filename": "account-manager-windows-x64-setup.exe",
+      "size": 25229674
+    },
+    "android": {
+      "url": "https://github.com/LeHe45/multi-agent-account-manager/releases/download/v0.10.16/account-manager-android-universal-debug.apk",
+      "sha256": "23b9aa96e92e193e4a8fcc0677ca5e715e7a86ea0f5f167bcc9982d11763cef7",
+      "filename": "account-manager-android-universal-debug.apk",
+      "size": 102838547
+    },
+    "ios": {
+      "url": "https://github.com/LeHe45/multi-agent-account-manager/releases/download/v0.10.16/account-manager-ios-unsigned.ipa",
+      "sha256": "d06482a531dcdee94618b3e82abe5d36294f7edc1b4111d921a2fb03c603149d",
+      "filename": "account-manager-ios-unsigned.ipa",
+      "size": 23367043
+    }
+  }
+}
