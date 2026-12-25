@@ -53,6 +53,7 @@ figure.shot figcaption b{color:var(--ink)}
 .plat .card{margin-bottom:0}
 .plat h3{font-size:20px;margin-bottom:10px}
 @media(max-width:760px){.plat{grid-template-columns:1fr}}
+.iso{display:grid;grid-template-columns:1fr 1fr;gap:14px}.iso .card{margin-bottom:0}.iso h3{font-size:19px;margin-bottom:6px}.iso p{color:var(--muted)}@media(max-width:760px){.iso{grid-template-columns:1fr}}
 .faq details{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px 22px;margin-bottom:12px}
 .faq summary{font-weight:700;cursor:pointer;font-size:16px}
 .faq p{color:var(--muted);margin-top:10px}
@@ -84,9 +85,10 @@ footer a{margin:0 10px}
 <header class="hero">
   <img class="logo" src="assets/yunlan-logo.png" alt="云澜 Muse">
   <h1>图文教程</h1>
-  <p>别人是一个 AI 聊天，你这是一支队伍一起干活。添加账号、导入节点、拉群分工，一步步讲清，手机上也能看懂。</p>
+  <p>别人是一个 AI 聊天，你这是一支队伍一起干活。怎么加账号、怎么导入节点、账号之间怎么互不串号，一步步用大白话讲清，手机上照着点就行。</p>
   <div class="toc">
     <a href="#start">快速开始</a>
+    <a href="#isolation">怎么隔离</a>
     <a href="#account">添加账号</a>
     <a href="#node">导入节点</a>
     <a href="#group">群聊用法</a>
@@ -136,9 +138,28 @@ footer a{margin:0 10px}
   <figure class="shot shot-mobile"><img src="assets/yunlan-app-mobile.jpg" alt="云澜 Muse 手机端实拍" loading="lazy"><figcaption><b>手机端</b> · 对话与账号一屏看全</figcaption></figure>
 </section>
 
+<section id="isolation">
+  <div class="sec-head"><div class="num">2</div><h2>先说清：账号之间怎么隔离</h2></div>
+  <p class="sub">大白话：一栋房子里，每个账号一间独立房间，互不串门。</p>
+  <div class="iso">
+    <div class="card"><h3>每个账号一间房</h3><p>你加的每个账号，云澜都给它单独开一个房间。A 账号登录了，B 账号不会跟着登录；A 退出，也不会把 B 踢下线。就像微信和 QQ 各登各的，互不影响。</p></div>
+    <div class="card"><h3>登录凭证各存各的</h3><p>Cookie 就是账号的「门禁卡」，证明你已经登录过。每个账号的门禁卡单独放在自己房间里，不混在一起。A 的卡不会拿去开 B 的门，所以不会串号。</p></div>
+    <div class="card"><h3>每个账号走自己的路</h3><p>节点就是账号上网走的路，IP 就是这条路出口的门牌号。你可以给每个账号固定一条不同的路：A 走日本，B 走美国。网站看到的是两个不同地方的人，不会把两个账号看成同一个人。</p></div>
+    <div class="card"><h3>时区跟着路走</h3><p>账号走日本的路，就把时区设成东京；走美国的路，就设纽约。门牌号在日本、时钟却是中国时间，看着就别扭。对齐了，账号环境更像一个真人在当地用。</p></div>
+  </div>
+  <div class="card" style="margin-top:18px">
+    <ol class="steps">
+      <li><b>隔离靠三件事</b>：独立房间（数据分开）+ 独立门禁卡（Cookie 分开）+ 独立的路（节点/IP 分开），再把时区对齐。这四样分开，账号就互不串号。</li>
+      <li><b>代理池是什么</b>：就是一捆备用的路，先把一堆节点倒进池子里存着。之后哪个账号要用，就从池子里挑一条固定给它。</li>
+      <li><b>「多对多绑定」大白话</b>：一个池子可以给很多账号用，一个账号也能绑池子里的某一条路。不是一对一锁死，怎么配你说了算。记住一条：<b>每个账号固定一条路，别今天走日本明天走美国</b>，IP 老跳，账号容易被要求重新登录。</li>
+      <li><b>不用节点行不行</b>：行，那就走你家自己的网，门牌号就是你家的。只用一两个账号没问题；账号多了、想分开，就给每个账号配不同的路。</li>
+    </ol>
+  </div>
+</section>
+
 <section id="account">
-  <div class="sec-head"><div class="num">2</div><h2>添加账号（重点）</h2></div>
-  <p class="sub">照着下图从上往下填。多数格子可以留空，新手先填备注、选好代理，最后点「创建并打开」。</p>
+  <div class="sec-head"><div class="num">3</div><h2>添加账号（重点）</h2></div>
+  <p class="sub">照着下图从上往下填。多数格子可以留空，新手只要起个名字、选好走哪条路，最后点「创建并打开」，账号的独立房间就建好了。</p>
   <div class="focus-grid">
     <figure class="shot"><img src="assets/yunlan-tutorial-add-account.jpg" alt="新增 Muse 账号表单实拍" loading="lazy"><figcaption><b>新增 Muse 账号</b> · 备注、分组、代理、时区、Cookie 都在这一页</figcaption></figure>
     <div class="card">
@@ -146,44 +167,44 @@ footer a{margin:0 10px}
         <li><b>打开表单</b>：进「联系人」，点右上角「+」，选要添加的平台，出现「新增 Muse 账号」。</li>
         <li><b>备注名称</b>：给账号起好认的名字，比如「主力号」「写作号」。留空也可以，登录后会自动获取登录邮箱当名字。</li>
         <li><b>账号分组（可选）</b>：账号多时填「主力号 / 工作 / 客户 A」这类分组；只加一两个账号可留空，就是未分组。</li>
-        <li><b>代理方式，先想清楚</b>：已经建好代理池，就选绑定那个池；只有一个固定代理，选「不使用代理池（独立代理 / 系统直连）」；不用代理就保持系统直连。不要一会儿直连、一会儿换节点，账号 IP 老跳容易掉登录。</li>
-        <li><b>独立代理（不用代理池时填）</b>：支持 HTTP / HTTPS / SOCKS5，格式照框里写，例如 <code>socks5://账号:密码@主机:端口</code>；没有账号密码就省掉前半段。留空就是用系统网络。填完先点右边<b>「测速查 IP」</b>，能通、出口地区对，再往下走。</li>
-        <li><b>前置代理</b>：新手保持默认「跟随系统代理（SOCKS5 默认）」别乱改。它只管 App 内嵌页面和协议直连，外部浏览器与检查更新不走这里。只有你明确知道自己在做双层代理时才改。</li>
-        <li><b>自定义时区</b>：留空跟随系统。账号固定走日本节点就点「东京」，走美国节点点「纽约 / 洛杉矶」，让时区和节点地区对上；也可以手填 <code>Asia/Tokyo</code> 这类 IANA 时区。</li>
-        <li><b>导入 Cookie（可选）</b>：已经在 Chrome 等浏览器登录好，可以粘贴 Cookie 请求头、Netscape cookies.txt 或浏览器导出的 JSON 数组。没有就留空，创建后在打开的页面手动登录。Google 登录在 App 里走不通时，优先用这个办法。</li>
-        <li><b>创建并打开</b>：点右下角蓝色按钮。粘了 Cookie 会直接导入并登录；没粘就按页面提示正常登录。进来后检查账号名、登录态和额度是否正常，再拉群使用。</li>
+        <li><b>代理方式，就是选这个账号走哪条路</b>：已经建好代理池（第 4 节讲），就选绑定那个池，从池子里挑一条路；只有一条自己的代理，选「不使用代理池」在下面单独填；不用代理就保持「系统直连」，走你家自己的网。选好就固定住，别一会儿直连一会儿换路，门牌号老变，账号容易掉登录。</li>
+        <li><b>独立代理（不用池子时单独填一条路）</b>：把服务商给你的代理地址照框里的样子填，例如 <code>socks5://账号:密码@主机:端口</code>，没有账号密码就只填后半段。留空就是走自家网。填完先点右边<b>「测速查 IP」</b>，意思是试试这条路通不通、出口门牌号在哪个地区，对了再往下走。</li>
+        <li><b>前置代理</b>：新手保持默认别动。它的意思是：先走你手机上已有的代理，再走账号自己的路，等于套两层。普通用户用不上，乱改反而连不上。</li>
+        <li><b>自定义时区</b>：留空就是跟手机一样。账号固定走日本的路就点「东京」，走美国的路点「纽约 / 洛杉矶」。路在哪个国家，时钟就调到哪个国家，对齐了更稳。</li>
+        <li><b>导入 Cookie（可选，就是把门禁卡贴进来）</b>：如果你已经在电脑浏览器里登录好了这个账号，可以把导出的 Cookie 粘贴到这里，云澜直接用这张卡进门，不用再输密码。没有就留空，创建后在打开的页面自己正常登录，一样能用。用 Google 登录卡住时，这个办法最管用。</li>
+        <li><b>创建并打开</b>：点右下角蓝色按钮，独立房间就建好了。贴了门禁卡的直接进门登录；没贴的按页面提示自己登录。进来后看一眼账号名、是不是已登录、额度对不对，没问题就可以拉群干活了。</li>
       </ol>
-      <div class="tip warn"><b>重要：</b>Cookie、独立代理账号密码都是登录凭证，别截图外发、别贴群里。只添加你自己的账号，正常登录。</div>
+      <div class="tip warn"><b>重要：</b>Cookie 就是门禁卡，代理账号密码就是路的钥匙，拿到的人能冒充你登录。别截图外发、别贴群里。只加你自己的账号，正常登录。</div>
     </div>
   </div>
-  <figure class="shot" style="margin-top:18px"><img src="assets/yunlan-feature-accounts-quota.jpg" alt="多账号与额度实拍" loading="lazy"><figcaption><b>添加完成后</b> · 多账号隔离，额度与登录态一眼看清</figcaption></figure>
+  <figure class="shot" style="margin-top:18px"><img src="assets/yunlan-feature-accounts-quota.jpg" alt="多账号与额度实拍" loading="lazy"><figcaption><b>添加完成后</b> · 每个账号一间房，额度与登录状态一眼看清</figcaption></figure>
 </section>
 
 <section id="node">
-  <div class="sec-head"><div class="num">3</div><h2>导入节点：路由器代理池（重点）</h2></div>
-  <p class="sub">先把节点导入一个池子，再把账号手动分配到固定节点。图里的订阅链接已经打码，你填自己的。</p>
+  <div class="sec-head"><div class="num">4</div><h2>导入节点：路由器代理池（重点）</h2></div>
+  <p class="sub">大白话：先把一捆备用的路倒进池子存着，再给每个账号固定挑一条。图里的订阅链接已经打码，你填自己的。</p>
   <div class="focus-grid">
     <figure class="shot"><img src="assets/yunlan-tutorial-proxy-pool.jpg" alt="路由器代理池实拍，订阅链接已打码" loading="lazy"><figcaption><b>路由器代理池（多对多绑定）</b> · 订阅链接已打码，节点、时区、手动分配都在这一页</figcaption></figure>
     <div class="card">
       <ol class="steps">
-        <li><b>打开代理池</b>：进「路由器代理池（多对多绑定）」。顶部蓝色标签是已有池子，括号里是节点数；第一次用点「+ 新建池」。</li>
-        <li><b>新建池并起名</b>：在「代理池名称」填好认的名字，比如按地区填「日本」或按用途填「主力」。一个池子可以给多个账号共用。</li>
-        <li><b>选「订阅节点」导入</b>：把你自己的订阅链接粘到打码框的位置，点右边<b>「拉取解析」</b>，等节点列表出来。支持 Clash / Base64 订阅和常见节点协议；只有单个 HTTP / SOCKS5 代理时，切到「手动节点」填。</li>
-        <li><b>筛选想要的节点</b>：在筛选框输入地区或关键词，比如「日本」，点<b>「仅选匹配」</b>只勾这类节点；想全要就点「全选」，选错点「清空」重选。勾选框打勾的才是会进池子的节点。</li>
-        <li><b>测速</b>：点右上角「测速」，等结果出来，优先留能通、延迟低、地区对的节点；全是超时先检查订阅是否过期、链接是否复制完整，别急着绑账号。</li>
-        <li><b>联动默认时区</b>：节点主要是日本就选「东京」（<code>Asia/Tokyo</code>），美国节点选纽约 / 洛杉矶。时区和出口地区一致，账号环境更稳；拿不准就「跟随系统」。</li>
-        <li><b>两个开关新手别开</b>：「IPv6 双栈」和「动态轮换模式」默认关着。只有你的节点明确支持、且你知道为什么要用时才打开，乱开容易连不上或 IP 老换。</li>
-        <li><b>手动分配账号节点</b>：滑到最底部「手动分配账号节点」，给每个账号固定选一个节点；「全选」是一次全选账号，「仅未配代理」只看还没分配的，「清空」是取消选择。建议手动固定，不要自动乱换，节点增减时账号 IP 不会漂移。</li>
-        <li><b>回账号页确认</b>：分配完回账号设置，确认代理方式已经绑定这个池、固定的是刚选的节点，再测速查 IP。出口对了再登录和使用。</li>
+        <li><b>打开代理池</b>：进「路由器代理池」。名字听着唬人，其实就是存路的池子。顶部蓝色标签是已有的池子，括号里是里面有多少条路；第一次用点「+ 新建池」。</li>
+        <li><b>新建池并起名</b>：在「代理池名称」填好认的名字，比如按地区填「日本」、按用途填「主力」。一个池子可以给很多账号共用，这就是「多对多」的意思。</li>
+        <li><b>把路倒进来</b>：选「订阅节点」，把服务商给你的订阅链接粘到打码框的位置，点右边<b>「拉取解析」</b>，意思就是把链接里的一捆路全部拆出来列好。等列表出来就成了。只有一条单独代理的，切到「手动节点」自己填。</li>
+        <li><b>挑想要的路</b>：在筛选框输入「日本」，点<b>「仅选匹配」</b>，就只勾日本的路；想全要就点「全选」，选错点「清空」重来。打了勾的路才会进池子。</li>
+        <li><b>测速</b>：点右上角「测速」，就是挨个试哪条路通、哪条快。留能通、速度快、地区对的；全都超时，先看订阅是不是过期了、链接有没有复制全，别急着绑账号。</li>
+        <li><b>联动默认时区</b>：池子里主要是日本的路就选「东京」，美国的选纽约 / 洛杉矶。以后账号绑这个池子，时钟自动跟着路走，不用每个账号单独调。拿不准就选「跟随系统」。</li>
+        <li><b>两个开关新手别开</b>：「IPv6 双栈」是给特殊网络用的，「动态轮换」是让门牌号自动轮着换。默认关着就对了，乱开容易连不上，或者 IP 老变把账号弄掉线。</li>
+        <li><b>给每个账号固定一条路（最关键）</b>：滑到最底部「手动分配账号节点」，一个账号挑一条路固定住。就像给每个人固定一个工位，不要天天换座位。这样每个账号的门牌号长期不变，互不串号，也最稳。「仅未配代理」是只看还没分到路的账号。</li>
+        <li><b>回账号页确认</b>：分完路，回去看一眼账号是不是已经绑上这个池子、固定的是刚挑的那条，再点「测速查 IP」确认门牌号地区对了，然后再登录使用。</li>
       </ol>
-      <div class="tip"><b>放心用：</b>节点只在本机给绑定账号用，不改系统代理。节点全挂时 App 会拦截报错，不会偷偷走直连。</div>
-      <div class="tip warn"><b>注意：</b>订阅链接带你的专属凭证，和密码一样，别外发、别截图发群。手机还开着 Clash / 小火箭时留意双层代理。</div>
+      <div class="tip"><b>放心用：</b>这些路只给绑定的账号在本机用，不会改你手机的系统代理，其他 App 不受影响。路全断了 App 会直接报错拦住，不会偷偷改走你家直连把门牌号暴露了。</div>
+      <div class="tip warn"><b>注意：</b>订阅链接里有你的专属钥匙，和密码一样，别外发、别截图发群。手机还开着 Clash / 小火箭的注意：那等于套了两层路，连不上时先关掉一层试试。</div>
     </div>
   </div>
 </section>
 
 <section id="group">
-  <div class="sec-head"><div class="num">4</div><h2>群聊正确用法</h2></div>
+  <div class="sec-head"><div class="num">5</div><h2>群聊正确用法</h2></div>
   <p class="sub">把伙伴拉进一个群，你派活，他们分工。</p>
   <div class="card">
     <ol class="steps">
@@ -202,29 +223,29 @@ footer a{margin:0 10px}
 </section>
 
 <section id="backup">
-  <div class="sec-head"><div class="num">5</div><h2>同步与备份</h2></div>
-  <p class="sub">没有云端账号，同步备份全靠本地和你自己的网盘。</p>
+  <div class="sec-head"><div class="num">6</div><h2>同步与备份</h2></div>
+  <p class="sub">大白话：云澜没有自己的服务器存你的数据，备份就是把所有账号房间打包成一个文件，你自己保管，换手机再拆开装回去。</p>
   <div class="card">
     <ol class="steps">
-      <li><b>导出备份</b>：同步设置里点「导出备份」，生成 .maam 备份文件，自己保管好。换手机、重装前先导一份。</li>
-      <li><b>导入恢复</b>：新设备打开同步设置选导入，挑刚才的备份文件，账号和群聊就回来。</li>
-      <li><b>局域网同步</b>：两台设备连同一 Wi-Fi，一台开同步，另一台扫码或粘贴同步串拉取，3 分钟内完成。</li>
-      <li><b>WebDAV 同步</b>：有自己的网盘（坚果云、Nextcloud、NAS 等）可以填 WebDAV 地址，数据在本机加密后才上传，网盘里只有密文。</li>
+      <li><b>导出备份</b>：同步设置里点「导出备份」，生成一个 .maam 文件，这就是全部账号的打包箱。换手机、重装前先打包一份存好。</li>
+      <li><b>导入恢复</b>：新手机打开同步设置选导入，挑那个打包文件，账号、群聊、绑的路全都回来，和原来一模一样。</li>
+      <li><b>局域网同步</b>：两台设备连同一个 Wi-Fi，一台打开同步，另一台扫码就能把数据搬过去，不用打包文件，3 分钟内搞定。</li>
+      <li><b>网盘同步（WebDAV）</b>：有自己的网盘（坚果云、NAS 等）可以填进去，数据先在本机锁好（加密）才上传，网盘里存的是一堆看不懂的密文，网盘方也看不到你的账号。</li>
       <li><b>检查更新</b>：设置里点「检查更新」，只连云澜自己的下载源，有新版按提示下载安装，装前先导出备份。</li>
     </ol>
-    <div class="tip warn"><b>重要：</b>备份文件里有账号登录态，和密码一样重要，别发给别人、别放公开链接。覆盖安装被拒时，先确认备份在手，再卸载重装导入。</div>
+    <div class="tip warn"><b>重要：</b>打包文件里装着所有账号的门禁卡，和密码一样重要，别发给别人、别放公开链接。覆盖安装被拒时，先确认打包文件在手，再卸载重装导入。</div>
   </div>
   <figure class="shot"><img src="assets/yunlan-feature-settings.jpg" alt="设置实拍" loading="lazy"><figcaption><b>设置</b> · 同步备份、Token 支持、社区、检查更新都在这里</figcaption></figure>
 </section>
 
 <section id="faq" class="faq">
-  <div class="sec-head"><div class="num">6</div><h2>常见问题</h2></div>
+  <div class="sec-head"><div class="num">7</div><h2>常见问题</h2></div>
   <p class="sub">先看这里，解决不了去社区群问。</p>
-  <details><summary>为什么没有登录 / 注册？</summary><p>云澜公开版零服务器，不收集你的数据，所以不需要注册云澜账号。你添加的是各 AI 平台自己的账号，登录态只存在本机。</p></details>
-  <details><summary>账号显示未登录 / 登录态失效怎么办？</summary><p>点进账号重新登录一次，或在账号设置里重新导入 Cookie。绑了节点的账号先测速查 IP，节点不通也会看起来像掉线。</p></details>
-  <details><summary>节点导入了但账号连不上？</summary><p>先在代理池里测速查 IP，确认节点活着、出口 IP 正常；再确认账号固定的是这个节点。订阅链接过期就去服务商后台重新复制一条导入。</p></details>
+  <details><summary>为什么没有登录 / 注册？</summary><p>云澜没有自己的服务器，不收集你的数据，所以不用注册云澜账号。你加的是各 AI 平台自己的账号，门禁卡只存在你手机里，别人拿不到。</p></details>
+  <details><summary>账号显示未登录 / 登录态失效怎么办？</summary><p>点进账号重新登录一次，或者重新贴一遍门禁卡（Cookie）。绑了路的账号先测速查 IP，路断了看起来也像掉线，其实账号没事。</p></details>
+  <details><summary>节点导入了但账号连不上？</summary><p>先在池子里测速，确认这条路还活着、门牌号正常；再确认账号固定的就是这条路。订阅过期了就去服务商后台重新复制一条链接导入。</p></details>
   <details><summary>文件发不出去？</summary><p>失败会明确提示原因，草稿还在。检查网络和节点后重试；大文件建议等 Wi-Fi 稳定再发。</p></details>
-  <details><summary>换手机数据怎么搬？</summary><p>旧手机导出 .maam 备份，新手机导入即可；两台都在手边也可以用局域网扫码同步。</p></details>
+  <details><summary>换手机数据怎么搬？</summary><p>旧手机打包一份 .maam，新手机导入拆开就行；两台都在手边，连同一个 Wi-Fi 扫码搬更快。</p></details>
   <details><summary>鸿蒙能装吗？</summary><p>鸿蒙 NEXT 暂不支持，旧鸿蒙可以装安卓 APK。</p></details>
   <div class="btns">
     <a class="btn" href="index.html#download">去下载</a>
