@@ -35,6 +35,11 @@ section h2{font-size:28px}
 .steps li:last-child{padding-bottom:0}
 .steps li::before{content:counter(s);position:absolute;left:0;top:1px;width:30px;height:30px;border-radius:50%;background:linear-gradient(145deg,#e8f3fd,#fdf3e0);border:1px solid #d9e9f6;color:var(--accent);font-weight:700;display:flex;align-items:center;justify-content:center;font-size:15px}
 .steps b{color:var(--ink)}
+.badge{display:inline-block;vertical-align:1px;margin-left:8px;padding:1px 9px;border-radius:999px;font-size:12px;font-weight:700;line-height:1.6;white-space:nowrap}
+.badge.req{background:#fde8e0;color:#c2410c;border:1px solid #f5c6ae}
+.badge.opt{background:#e8f3fd;color:#2f7fc4;border:1px solid #c4def5}
+.legend{display:flex;gap:10px;flex-wrap:wrap;align-items:center;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 16px;margin:0 0 18px;color:var(--muted);font-size:15px}
+.legend .badge{margin-left:0}
 code{background:var(--cream);border:1px solid var(--line);border-radius:6px;padding:1px 7px;font-size:14px;word-break:break-all}
 .tip{background:#eef6fd;border:1px solid #d9e9f6;border-radius:14px;padding:14px 18px;color:var(--muted);margin-top:18px;font-size:15px}
 .tip b{color:var(--ink)}
@@ -159,20 +164,21 @@ footer a{margin:0 10px}
 
 <section id="account">
   <div class="sec-head"><div class="num">3</div><h2>添加账号（重点）</h2></div>
-  <p class="sub">照着下图从上往下填。多数格子可以留空，新手只要起个名字、选好走哪条路，最后点「创建并打开」，账号的独立房间就建好了。</p>
+  <p class="sub">图在左边、步骤在右边（手机上图在上、步骤在下），照着图从上往下填，一看就明白。</p>
+  <div class="legend"><span class="badge req">必填</span> 不填/不选就走不下去 <span class="badge opt">选填</span> 可以留空，以后再改 <b style="color:var(--ink)">新手最简：啥都不填，直接点「创建并打开」，在打开的页面自己登录就行。</b></div>
   <div class="focus-grid">
     <figure class="shot"><img src="assets/yunlan-tutorial-add-account.jpg" alt="新增 Muse 账号表单实拍" loading="lazy"><figcaption><b>新增 Muse 账号</b> · 备注、分组、代理、时区、Cookie 都在这一页</figcaption></figure>
     <div class="card">
       <ol class="steps">
-        <li><b>打开表单</b>：进「联系人」，点右上角「+」，选要添加的平台，出现「新增 Muse 账号」。</li>
-        <li><b>备注名称</b>：给账号起好认的名字，比如「主力号」「写作号」。留空也可以，登录后会自动获取登录邮箱当名字。</li>
-        <li><b>账号分组（可选）</b>：账号多时填「主力号 / 工作 / 客户 A」这类分组；只加一两个账号可留空，就是未分组。</li>
-        <li><b>代理方式，就是选这个账号走哪条路</b>：已经建好代理池（第 4 节讲），就选绑定那个池，从池子里挑一条路；只有一条自己的代理，选「不使用代理池」在下面单独填；不用代理就保持「系统直连」，走你家自己的网。选好就固定住，别一会儿直连一会儿换路，门牌号老变，账号容易掉登录。</li>
-        <li><b>独立代理（不用池子时单独填一条路）</b>：把服务商给你的代理地址照框里的样子填，例如 <code>socks5://账号:密码@主机:端口</code>，没有账号密码就只填后半段。留空就是走自家网。填完先点右边<b>「测速查 IP」</b>，意思是试试这条路通不通、出口门牌号在哪个地区，对了再往下走。</li>
-        <li><b>前置代理</b>：新手保持默认别动。它的意思是：先走你手机上已有的代理，再走账号自己的路，等于套两层。普通用户用不上，乱改反而连不上。</li>
-        <li><b>自定义时区</b>：留空就是跟手机一样。账号固定走日本的路就点「东京」，走美国的路点「纽约 / 洛杉矶」。路在哪个国家，时钟就调到哪个国家，对齐了更稳。</li>
-        <li><b>导入 Cookie（可选，就是把门禁卡贴进来）</b>：如果你已经在电脑浏览器里登录好了这个账号，可以把导出的 Cookie 粘贴到这里，云澜直接用这张卡进门，不用再输密码。没有就留空，创建后在打开的页面自己正常登录，一样能用。用 Google 登录卡住时，这个办法最管用。</li>
-        <li><b>创建并打开</b>：点右下角蓝色按钮，独立房间就建好了。贴了门禁卡的直接进门登录；没贴的按页面提示自己登录。进来后看一眼账号名、是不是已登录、额度对不对，没问题就可以拉群干活了。</li>
+        <li><b>打开表单</b><span class="badge req">必填</span>：进「联系人」，点右上角「+」，选要添加的平台，出现「新增 Muse 账号」。</li>
+        <li><b>备注名称</b><span class="badge opt">选填</span>：给账号起好认的名字，比如「主力号」「写作号」。留空也可以，登录后会自动获取登录邮箱当名字。</li>
+        <li><b>账号分组</b><span class="badge opt">选填</span>：账号多时填「主力号 / 工作 / 客户 A」这类分组；只加一两个账号可留空，就是未分组。</li>
+        <li><b>代理方式，就是选这个账号走哪条路</b><span class="badge req">必填 · 有默认值</span>：已经建好代理池（第 4 节讲），就选绑定那个池，从池子里挑一条路；只有一条自己的代理，选「不使用代理池」在下面单独填；不用代理就保持「系统直连」，走你家自己的网。选好就固定住，别一会儿直连一会儿换路，门牌号老变，账号容易掉登录。</li>
+        <li><b>独立代理（不用池子时单独填一条路）</b><span class="badge opt">选填 · 用独立代理时必填</span>：把服务商给你的代理地址照框里的样子填，例如 <code>socks5://账号:密码@主机:端口</code>，没有账号密码就只填后半段。留空就是走自家网。填完先点右边<b>「测速查 IP」</b>，意思是试试这条路通不通、出口门牌号在哪个地区，对了再往下走。</li>
+        <li><b>前置代理</b><span class="badge opt">选填 · 保持默认</span>：新手保持默认别动。它的意思是：先走你手机上已有的代理，再走账号自己的路，等于套两层。普通用户用不上，乱改反而连不上。</li>
+        <li><b>自定义时区</b><span class="badge opt">选填</span>：留空就是跟手机一样。账号固定走日本的路就点「东京」，走美国的路点「纽约 / 洛杉矶」。路在哪个国家，时钟就调到哪个国家，对齐了更稳。</li>
+        <li><b>导入 Cookie（就是把门禁卡贴进来）</b><span class="badge opt">选填</span>：如果你已经在电脑浏览器里登录好了这个账号，可以把导出的 Cookie 粘贴到这里，云澜直接用这张卡进门，不用再输密码。没有就留空，创建后在打开的页面自己正常登录，一样能用。用 Google 登录卡住时，这个办法最管用。</li>
+        <li><b>创建并打开</b><span class="badge req">必填</span>：点右下角蓝色按钮，独立房间就建好了。贴了门禁卡的直接进门登录；没贴的按页面提示自己登录。进来后看一眼账号名、是不是已登录、额度对不对，没问题就可以拉群干活了。</li>
       </ol>
       <div class="tip warn"><b>重要：</b>Cookie 就是门禁卡，代理账号密码就是路的钥匙，拿到的人能冒充你登录。别截图外发、别贴群里。只加你自己的账号，正常登录。</div>
     </div>
@@ -182,20 +188,21 @@ footer a{margin:0 10px}
 
 <section id="node">
   <div class="sec-head"><div class="num">4</div><h2>导入节点：路由器代理池（重点）</h2></div>
-  <p class="sub">大白话：先把一捆备用的路倒进池子存着，再给每个账号固定挑一条。图里的订阅链接已经打码，你填自己的。</p>
+  <p class="sub">图在左边、步骤在右边（手机上图在上、步骤在下）。大白话：先把一捆备用的路倒进池子存着，再给每个账号固定挑一条。图里的订阅链接已经打码，你填自己的。</p>
+  <div class="legend"><span class="badge req">必填</span> 不填/不选就走不下去 <span class="badge opt">选填</span> 可以跳过或保持默认 <b style="color:var(--ink)">不用节点的可以整节跳过，账号走自家网也能用。</b></div>
   <div class="focus-grid">
     <figure class="shot"><img src="assets/yunlan-tutorial-proxy-pool.jpg" alt="路由器代理池实拍，订阅链接已打码" loading="lazy"><figcaption><b>路由器代理池（多对多绑定）</b> · 订阅链接已打码，节点、时区、手动分配都在这一页</figcaption></figure>
     <div class="card">
       <ol class="steps">
-        <li><b>打开代理池</b>：进「路由器代理池」。名字听着唬人，其实就是存路的池子。顶部蓝色标签是已有的池子，括号里是里面有多少条路；第一次用点「+ 新建池」。</li>
-        <li><b>新建池并起名</b>：在「代理池名称」填好认的名字，比如按地区填「日本」、按用途填「主力」。一个池子可以给很多账号共用，这就是「多对多」的意思。</li>
-        <li><b>把路倒进来</b>：选「订阅节点」，把服务商给你的订阅链接粘到打码框的位置，点右边<b>「拉取解析」</b>，意思就是把链接里的一捆路全部拆出来列好。等列表出来就成了。只有一条单独代理的，切到「手动节点」自己填。</li>
-        <li><b>挑想要的路</b>：在筛选框输入「日本」，点<b>「仅选匹配」</b>，就只勾日本的路；想全要就点「全选」，选错点「清空」重来。打了勾的路才会进池子。</li>
-        <li><b>测速</b>：点右上角「测速」，就是挨个试哪条路通、哪条快。留能通、速度快、地区对的；全都超时，先看订阅是不是过期了、链接有没有复制全，别急着绑账号。</li>
-        <li><b>联动默认时区</b>：池子里主要是日本的路就选「东京」，美国的选纽约 / 洛杉矶。以后账号绑这个池子，时钟自动跟着路走，不用每个账号单独调。拿不准就选「跟随系统」。</li>
-        <li><b>两个开关新手别开</b>：「IPv6 双栈」是给特殊网络用的，「动态轮换」是让门牌号自动轮着换。默认关着就对了，乱开容易连不上，或者 IP 老变把账号弄掉线。</li>
-        <li><b>给每个账号固定一条路（最关键）</b>：滑到最底部「手动分配账号节点」，一个账号挑一条路固定住。就像给每个人固定一个工位，不要天天换座位。这样每个账号的门牌号长期不变，互不串号，也最稳。「仅未配代理」是只看还没分到路的账号。</li>
-        <li><b>回账号页确认</b>：分完路，回去看一眼账号是不是已经绑上这个池子、固定的是刚挑的那条，再点「测速查 IP」确认门牌号地区对了，然后再登录使用。</li>
+        <li><b>打开代理池</b><span class="badge req">必填</span>：进「路由器代理池」。名字听着唬人，其实就是存路的池子。顶部蓝色标签是已有的池子，括号里是里面有多少条路；第一次用点「+ 新建池」。</li>
+        <li><b>新建池并起名</b><span class="badge req">必填 · 第一次用</span>：在「代理池名称」填好认的名字，比如按地区填「日本」、按用途填「主力」。一个池子可以给很多账号共用，这就是「多对多」的意思。</li>
+        <li><b>把路倒进来</b><span class="badge req">必填 · 订阅或手动二选一</span>：选「订阅节点」，把服务商给你的订阅链接粘到打码框的位置，点右边<b>「拉取解析」</b>，意思就是把链接里的一捆路全部拆出来列好。等列表出来就成了。只有一条单独代理的，切到「手动节点」自己填。</li>
+        <li><b>挑想要的路</b><span class="badge req">必填 · 至少勾一条</span>：在筛选框输入「日本」，点<b>「仅选匹配」</b>，就只勾日本的路；想全要就点「全选」，选错点「清空」重来。打了勾的路才会进池子。</li>
+        <li><b>测速</b><span class="badge opt">选填 · 强烈建议</span>：点右上角「测速」，就是挨个试哪条路通、哪条快。留能通、速度快、地区对的；全都超时，先看订阅是不是过期了、链接有没有复制全，别急着绑账号。</li>
+        <li><b>联动默认时区</b><span class="badge opt">选填</span>：池子里主要是日本的路就选「东京」，美国的选纽约 / 洛杉矶。以后账号绑这个池子，时钟自动跟着路走，不用每个账号单独调。拿不准就选「跟随系统」。</li>
+        <li><b>两个开关新手别开</b><span class="badge opt">选填 · 保持关闭</span>：「IPv6 双栈」是给特殊网络用的，「动态轮换」是让门牌号自动轮着换。默认关着就对了，乱开容易连不上，或者 IP 老变把账号弄掉线。</li>
+        <li><b>给每个账号固定一条路（最关键）</b><span class="badge req">必填 · 用池子时</span>：滑到最底部「手动分配账号节点」，一个账号挑一条路固定住。就像给每个人固定一个工位，不要天天换座位。这样每个账号的门牌号长期不变，互不串号，也最稳。「仅未配代理」是只看还没分到路的账号。</li>
+        <li><b>回账号页确认</b><span class="badge opt">选填 · 强烈建议</span>：分完路，回去看一眼账号是不是已经绑上这个池子、固定的是刚挑的那条，再点「测速查 IP」确认门牌号地区对了，然后再登录使用。</li>
       </ol>
       <div class="tip"><b>放心用：</b>这些路只给绑定的账号在本机用，不会改你手机的系统代理，其他 App 不受影响。路全断了 App 会直接报错拦住，不会偷偷改走你家直连把门牌号暴露了。</div>
       <div class="tip warn"><b>注意：</b>订阅链接里有你的专属钥匙，和密码一样，别外发、别截图发群。手机还开着 Clash / 小火箭的注意：那等于套了两层路，连不上时先关掉一层试试。</div>
