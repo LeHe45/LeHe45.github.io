@@ -24,7 +24,7 @@ jobs:
           unzip -t /tmp/android.apk > /tmp/unzip-test.txt; tail -3 /tmp/unzip-test.txt
           export MB=$(python3 -c "print(f'{$SIZE/1000000:.1f}')")
           echo "MB=$MB"
-          perl -i -pe 's/v0\.1\.4 (?:arm64 [^<]*?\x{b7} )?APK \x{76f4}\x{63a5}\x{5b89}\x{88c5}/v0.1.4 arm64 \x{6b63}\x{5f0f}\x{5305} \x{b7} $ENV{MB} MB \x{b7} APK \x{76f4}\x{63a5}\x{5b89}\x{88c5}/g' index.html projects/yunlan-muse.html
+          perl -CSD -i -pe 's/v0\.1\.4 (?:arm64 [^<]*?\x{b7} )?APK \x{76f4}\x{63a5}\x{5b89}\x{88c5}/v0.1.4 arm64 \x{6b63}\x{5f0f}\x{5305} \x{b7} $ENV{MB} MB \x{b7} APK \x{76f4}\x{63a5}\x{5b89}\x{88c5}/g' index.html projects/yunlan-muse.html
           grep -n 'android.apk' index.html projects/yunlan-muse.html
           echo "### Android v0.1.4 external test" >> "$GITHUB_STEP_SUMMARY"
           echo "- size_bytes: $SIZE ($MB MB)" >> "$GITHUB_STEP_SUMMARY"
