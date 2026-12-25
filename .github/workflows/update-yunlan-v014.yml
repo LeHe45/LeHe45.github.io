@@ -18,14 +18,15 @@ jobs:
               s=s.replace('v0.1.3','v0.1.4').replace('0.1.3','0.1.4')
               s=s.replace('%E4%BA%91%E6%BE%9C%20Muse_0.1.4_x64-setup.exe','Yunlan-Muse-v0.1.4-windows-setup.exe')
               s=s.replace('Yunlan-Muse-v0.1.4-android-arm64.apk','Yunlan-Muse-v0.1.4-android.apk')
-              if '弹窗玻璃' not in s and '<div class="ver"><b>v0.1.4</b>' in s:
-                  block='<div class="log"><div class="ver"><b>v0.1.4</b><time>2026-12-25</time></div><ul><li>弹窗玻璃效果修复重影</li><li>同步上游 v0.9.15</li><li>安卓防闪退</li><li>同 IP 告警</li><li>附件嗅探</li></ul></div>'
-                  s=s.replace('<div class="log"><div class="ver"><b>v0.1.4</b>',block+'<div class="log"><div class="ver"><b>v0.1.3</b>',1)
-                  s=s.replace('<li>四平台已同步更新至 v0.1.4</li>','<li>四平台已同步更新至 v0.1.3</li>',1)
+              old='<div class="ver"><b>v0.1.4</b><span>2026-12-25</span></div><ul>'
+              if '弹窗玻璃' not in s and old in s:
+                  new=old+'<li>弹窗玻璃效果修复重影</li><li>同步上游 v0.9.15</li><li>安卓防闪退</li><li>同 IP 告警</li><li>附件嗅探</li></ul></div><div class="log"><div class="ver"><b>v0.1.3</b><span>2026-12-25</span></div><ul>'
+                  s=s.replace(old,new,1)
+                  s=s.replace('四平台已同步更新至 v0.1.4','四平台已同步更新至 v0.1.3',1)
               open(f,'w',encoding='utf-8').write(s)
               print(f,'done')
           PY
-          grep -rn '弹窗玻璃\|v0.1.4\|v0.1.3' projects/yunlan-muse.html | head -40 || true
+          grep -n '弹窗玻璃' projects/yunlan-muse.html
           git diff --stat
       - run: |
           git config user.name github-actions[bot]
