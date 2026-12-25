@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>云澜 Muse 图文教程 — 添加账号、导入节点、群聊与备份</title>
+<meta name="description" content="云澜 Muse 使用教程：下载安装、添加账号、导入代理节点、拉群协作、本地同步与备份，简单中文一步步讲清。">
+<link rel="icon" href="assets/yunlan-logo.png">
+<style>
+:root{--cream:#f7ecdc;--cream2:#fdf8f0;--sky2:#bfe0f7;--ink:#20303f;--muted:#5d7183;--card:#fff;--line:#e7dcc9;--accent:#2f7fc4}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink);background:linear-gradient(180deg,var(--sky2) 0,#eaf4fc 420px,var(--cream2) 900px);line-height:1.65;overflow-x:hidden}
+a{color:var(--accent);text-decoration:none}
+img{max-width:100%}
+.wrap{max-width:920px;margin:0 auto;padding:0 20px}
+nav{display:flex;align-items:center;gap:12px;padding:18px 0;flex-wrap:wrap}
+nav img{width:44px;height:44px;border-radius:12px}
+nav b{font-size:20px}
+nav .sp{flex:1}
+nav a{margin-left:18px;color:var(--ink);font-size:15px}
+.hero{text-align:center;padding:36px 0 8px}
+.hero img.logo{width:96px;height:96px;border-radius:24px;box-shadow:0 16px 40px rgba(47,127,196,.28)}
+.hero h1{font-size:40px;line-height:1.2;margin:18px 0 10px}
+.hero p{font-size:17px;color:var(--muted);max-width:620px;margin:0 auto}
+.toc{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:26px 0 6px}
+.toc a{background:#fff;border:1px solid var(--line);border-radius:999px;padding:8px 18px;color:var(--ink);font-size:15px;font-weight:600}
+section{padding:44px 0 4px}
+.sec-head{display:flex;align-items:center;gap:14px;margin-bottom:6px}
+.num{width:40px;height:40px;flex:none;border-radius:13px;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;font-size:19px;font-weight:700;box-shadow:0 8px 18px rgba(47,127,196,.3)}
+section h2{font-size:28px}
+.sub{color:var(--muted);margin:0 0 20px 54px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:26px 28px;margin-bottom:18px}
+.steps{list-style:none;counter-reset:s}
+.steps li{counter-increment:s;position:relative;padding:0 0 16px 46px;color:var(--muted)}
+.steps li:last-child{padding-bottom:0}
+.steps li::before{content:counter(s);position:absolute;left:0;top:1px;width:30px;height:30px;border-radius:50%;background:linear-gradient(145deg,#e8f3fd,#fdf3e0);border:1px solid #d9e9f6;color:var(--accent);font-weight:700;display:flex;align-items:center;justify-content:center;font-size:15px}
+.steps b{color:var(--ink)}
+code{background:var(--cream);border:1px solid var(--line);border-radius:6px;padding:1px 7px;font-size:14px;word-break:break-all}
+.tip{background:#eef6fd;border:1px solid #d9e9f6;border-radius:14px;padding:14px 18px;color:var(--muted);margin-top:18px;font-size:15px}
+.tip b{color:var(--ink)}
+.warn{background:#fdf3e0;border-color:#f0dfba}
+figure.shot{background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 14px 36px rgba(32,48,63,.10);margin-bottom:18px}
+figure.shot img{width:100%;display:block}
+figure.shot figcaption{padding:13px 18px;color:var(--muted);font-size:15px}
+figure.shot figcaption b{color:var(--ink)}
+.shot-mobile{max-width:340px;margin-left:auto;margin-right:auto}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.plat{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.plat .card{margin-bottom:0}
+.plat h3{font-size:20px;margin-bottom:10px}
+@media(max-width:760px){.plat{grid-template-columns:1fr}}
+.faq details{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px 22px;margin-bottom:12px}
+.faq summary{font-weight:700;cursor:pointer;font-size:16px}
+.faq p{color:var(--muted);margin-top:10px}
+.btns{margin:30px 0 6px;display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.btn{background:var(--accent);color:#fff;padding:14px 34px;border-radius:999px;font-size:17px;font-weight:600;box-shadow:0 10px 24px rgba(47,127,196,.35)}
+.btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--line);box-shadow:none}
+footer{margin-top:56px;padding:34px 0 44px;border-top:1px solid var(--line);color:var(--muted);font-size:14px;text-align:center}
+footer a{margin:0 10px}
+@media(max-width:760px){
+ .hero h1{font-size:30px}.hero p{font-size:15px}
+ section h2{font-size:23px}.sub{margin-left:0}
+ .two{grid-template-columns:1fr}
+ .card{padding:20px}
+ nav a.hide{display:none}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav>
+  <img src="assets/yunlan-logo.png" alt="云澜 Muse 小人物 Logo"><b>云澜 Muse</b>
+  <span class="sp"></span>
+  <a href="index.html">官网首页</a>
+  <a class="hide" href="index.html#download">下载</a>
+  <a class="hide" href="https://github.com/LeHe45/multi-agent-account-manager">GitHub</a>
+  <a href="projects/index.html">其他项目</a>
+</nav>
+
+<header class="hero">
+  <img class="logo" src="assets/yunlan-logo.png" alt="云澜 Muse">
+  <h1>图文教程</h1>
+  <p>别人是一个 AI 聊天，你这是一支队伍一起干活。添加账号、导入节点、拉群分工，一步步讲清，手机上也能看懂。</p>
+  <div class="toc">
+    <a href="#start">快速开始</a>
+    <a href="#account">添加账号</a>
+    <a href="#node">导入节点</a>
+    <a href="#group">群聊用法</a>
+    <a href="#backup">同步与备份</a>
+    <a href="#faq">常见问题</a>
+  </div>
+</header>
+
+<section id="start">
+  <div class="sec-head"><div class="num">1</div><h2>快速开始</h2></div>
+  <p class="sub">先装好，打开就是工作台，不用注册云澜账号。</p>
+  <div class="plat">
+    <div class="card"><h3>iPhone / iPad</h3><ol class="steps">
+      <li><b>下载</b>：官网点 iOS 下载，得到 .ipa 文件，存到「文件」App。</li>
+      <li><b>安装</b>：用 ESign / 全能签等签名工具导入 .ipa，签名后安装；桌面出现云澜图标即装好。</li>
+      <li><b>打开</b>：首次弹「图标已更改」点好。底部切换「消息 / 我」，添加账号在账号列表顶部「+」，设置和同步备份在「我」页。</li>
+      <li><b>注意</b>：签名过期会打不开，重新签名安装即可，数据一般保留；覆盖装被拒先导出备份再卸载重装导入。</li>
+    </ol></div>
+    <div class="card"><h3>Android</h3><ol class="steps">
+      <li><b>下载</b>：官网点 Android 下载 .apk，浏览器提示保留文件就点保留。</li>
+      <li><b>安装</b>：点开 apk，系统问是否允许安装未知应用，允许后安装；旧鸿蒙可装，鸿蒙 NEXT 暂不支持。</li>
+      <li><b>打开</b>：界面和 iPhone 一样，底部「消息 / 我」，添加账号点「+」，键盘已适配输入框。</li>
+      <li><b>注意</b>：覆盖升级直接装新版即可；装不上先确认下的是 arm64 正式包。</li>
+    </ol></div>
+    <div class="card"><h3>Windows</h3><ol class="steps">
+      <li><b>下载</b>：官网点 Windows 下载 .exe 安装包。</li>
+      <li><b>安装</b>：双击运行，Windows 弹蓝色保护提示点「更多信息 → 仍要运行」，按向导装完。</li>
+      <li><b>打开</b>：桌面图标打开，左侧账号列表、中间聊天区；设置、同步备份、检查更新在左下角设置里。</li>
+      <li><b>注意</b>：添加账号、导入节点入口和手机版一致，代理池在账号列表顶部工具栏。</li>
+    </ol></div>
+    <div class="card"><h3>macOS</h3><ol class="steps">
+      <li><b>下载</b>：官网点 macOS 下载 .dmg，Intel 和 Apple 芯片通用。</li>
+      <li><b>安装</b>：双击打开 dmg，把云澜拖进「应用程序」；首次打开若提示无法验证，右键图标选「打开」确认一次。</li>
+      <li><b>打开</b>：启动台或应用程序里打开，界面和 Windows 版一致，设置在左下角。</li>
+      <li><b>注意</b>：升级下载新版 dmg 拖入覆盖即可，数据保留。</li>
+    </ol></div>
+  </div>
+  <div class="card" style="margin-top:18px">
+    <ol class="steps">
+      <li><b>四端统一</b>：四个平台同版本号、同一套用法，添加账号、导入节点、群聊、备份步骤完全一致，只是安装方法不同。换设备用 .maam 备份或局域网同步搬数据。</li>
+      <li><b>不用注册</b>：云澜没有登录、注册入口，公开版零服务器、无广告、无上报，数据只在你自己的设备上。</li>
+      <li><b>认识界面</b>：左边是账号和对话列表，中间是聊天区；手机上底部切换「消息 / 我」，设置、同步、检查更新都在「我」页。</li>
+      <li><b>第一次打开弹「图标已更改」是正常的</b>：这是通知图标换成云澜小人物，点好就行。</li>
+    </ol>
+  </div>
+  <figure class="shot"><img src="assets/yunlan-feature-group-chat.jpg" alt="云澜 Muse 桌面端群聊实拍" loading="lazy"><figcaption><b>桌面端</b> · 账号、对话、群聊都在一个工作台</figcaption></figure>
+  <figure class="shot shot-mobile"><img src="assets/yunlan-app-mobile.jpg" alt="云澜 Muse 手机端实拍" loading="lazy"><figcaption><b>手机端</b> · 对话与账号一屏看全</figcaption></figure>
+</section>
+
+<section id="account">
+  <div class="sec-head"><div class="num">2</div><h2>添加账号</h2></div>
+  <p class="sub">每个账号独立登录、独立数据，互不串扰。</p>
+  <div class="card">
+    <ol class="steps">
+      <li><b>点「+ 添加账号」</b>：在账号列表顶部，选你要加的平台。</li>
+      <li><b>正常登录</b>：在打开的页面里用邮箱或手机号登录你自己的账号，就像在浏览器里一样。</li>
+      <li><b>Google 登录走不通时</b>：先在系统浏览器登录，再回账号设置里「导入 Cookie」载入登录态。</li>
+      <li><b>批量导入</b>：已有多个账号的 Cookie，可以用「批量导入 Cookie」一次加进来，再逐个确认登录态。</li>
+      <li><b>起个好认的名字</b>：编辑名称 / 代理 / Cookie 里改备注名，群聊里一眼分清谁是谁。</li>
+      <li><b>看额度</b>：账号列表和额度看板能看到剩余额度、Cookie 有效期，一屏看全不用滑动。</li>
+    </ol>
+    <div class="tip"><b>提醒：</b>只加你自己的账号，正常登录。Cookie 就是登录凭证，别发给任何人，也别贴到群里。</div>
+  </div>
+  <figure class="shot"><img src="assets/yunlan-feature-accounts-quota.jpg" alt="多账号与额度实拍" loading="lazy"><figcaption><b>多账号隔离</b> · 各平台账号独立，额度一眼看清</figcaption></figure>
+</section>
+
+<section id="node">
+  <div class="sec-head"><div class="num">3</div><h2>导入节点（代理）</h2></div>
+  <p class="sub">节点走代理池管理，一个池子多个账号共用，每个账号固定一个节点最稳。</p>
+  <div class="card">
+    <ol class="steps">
+      <li><b>打开「代理池」</b>：账号列表顶部工具栏点「代理池」，或在设置里进「管理代理池」。</li>
+      <li><b>新建代理池</b>：点「+ 新建代理池」，起个名字，比如按地区或用途分。</li>
+      <li><b>导入节点，二选一</b>：
+        <br>· <b>订阅节点</b>：粘贴你的订阅链接（Clash / Base64 格式），或单个 <code>vless://</code>、<code>ss://</code> 节点链接，支持 vmess / vless / ss / trojan / hysteria2 / tuic / anytls。
+        <br>· <b>手动节点</b>：填 HTTP / SOCKS5 代理，格式 <code>socks5://账号:密码@主机:端口</code>，没有账密就只填主机和端口。</li>
+      <li><b>给账号绑节点</b>：进账号设置选代理方式，绑定代理池后<b>手动固定一个节点</b>。不建议自动分配，节点增减会让账号 IP 漂移；多号可以共用同一节点。</li>
+      <li><b>测一下再用</b>：点「测速查 IP」，确认走的是你选的节点、出口 IP 对得上，再开始用。</li>
+    </ol>
+    <div class="tip"><b>放心用：</b>节点只在本机随机端口给绑定账号用，不改系统代理。节点全挂时 App 会拦截报错，不会偷偷走直连。</div>
+    <div class="tip warn"><b>注意：</b>订阅链接和节点链接里带你的专属凭证，别外发。手机上还开着 Clash / 小火箭时，留意双层代理，设置里有「绕过系统 TUN」开关。</div>
+  </div>
+</section>
+
+<section id="group">
+  <div class="sec-head"><div class="num">4</div><h2>群聊正确用法</h2></div>
+  <p class="sub">把伙伴拉进一个群，你派活，他们分工。</p>
+  <div class="card">
+    <ol class="steps">
+      <li><b>创建群聊</b>：点「+ 创建群聊」，勾选要进群的账号，群名起好认的，标题会自动显示「云澜·群名」。</li>
+      <li><b>派活说清三件事</b>：做什么、谁来做、做到什么样。可以用 @成员 点名分工，也能选并行 / 评审 / 接力等模式。</li>
+      <li><b>文件直接发群里</b>：照片、视频、文件不设大小上限，谁发的全群可见，不用逐个转发。</li>
+      <li><b>一键转发</b>：群聊和私信之间点转发，附件立刻到输入框，改一句就能发。</li>
+      <li><b>发送失败会明说</b>：附件发失败整条不发，文字不会单独跑出去，草稿保留，检查网络后重试即可。</li>
+    </ol>
+  </div>
+  <div class="two">
+    <figure class="shot"><img src="assets/yunlan-feature-group-chat.jpg" alt="群聊协作实拍" loading="lazy"><figcaption><b>群聊协作</b> · 文件发进群全员可见，@成员分工</figcaption></figure>
+    <figure class="shot"><img src="assets/yunlan-feature-forward-file.jpg" alt="附件转发实拍" loading="lazy"><figcaption><b>一键转发</b> · 群文件点转发就到输入框</figcaption></figure>
+  </div>
+  <figure class="shot shot-mobile"><img src="assets/yunlan-feature-mobile-group.jpg" alt="手机群聊实拍" loading="lazy"><figcaption><b>手机群聊</b> · 附件、@成员随手用</figcaption></figure>
+</section>
+
+<section id="backup">
+  <div class="sec-head"><div class="num">5</div><h2>同步与备份</h2></div>
+  <p class="sub">没有云端账号，同步备份全靠本地和你自己的网盘。</p>
+  <div class="card">
+    <ol class="steps">
+      <li><b>导出备份</b>：同步设置里点「导出备份」，生成 .maam 备份文件，自己保管好。换手机、重装前先导一份。</li>
+      <li><b>导入恢复</b>：新设备打开同步设置选导入，挑刚才的备份文件，账号和群聊就回来。</li>
+      <li><b>局域网同步</b>：两台设备连同一 Wi-Fi，一台开同步，另一台扫码或粘贴同步串拉取，3 分钟内完成。</li>
+      <li><b>WebDAV 同步</b>：有自己的网盘（坚果云、Nextcloud、NAS 等）可以填 WebDAV 地址，数据在本机加密后才上传，网盘里只有密文。</li>
+      <li><b>检查更新</b>：设置里点「检查更新」，只连云澜自己的下载源，有新版按提示下载安装，装前先导出备份。</li>
+    </ol>
+    <div class="tip warn"><b>重要：</b>备份文件里有账号登录态，和密码一样重要，别发给别人、别放公开链接。覆盖安装被拒时，先确认备份在手，再卸载重装导入。</div>
+  </div>
+  <figure class="shot"><img src="assets/yunlan-feature-settings.jpg" alt="设置实拍" loading="lazy"><figcaption><b>设置</b> · 同步备份、Token 支持、社区、检查更新都在这里</figcaption></figure>
+</section>
+
+<section id="faq" class="faq">
+  <div class="sec-head"><div class="num">6</div><h2>常见问题</h2></div>
+  <p class="sub">先看这里，解决不了去社区群问。</p>
+  <details><summary>为什么没有登录 / 注册？</summary><p>云澜公开版零服务器，不收集你的数据，所以不需要注册云澜账号。你添加的是各 AI 平台自己的账号，登录态只存在本机。</p></details>
+  <details><summary>账号显示未登录 / 登录态失效怎么办？</summary><p>点进账号重新登录一次，或在账号设置里重新导入 Cookie。绑了节点的账号先测速查 IP，节点不通也会看起来像掉线。</p></details>
+  <details><summary>节点导入了但账号连不上？</summary><p>先在代理池里测速查 IP，确认节点活着、出口 IP 正常；再确认账号固定的是这个节点。订阅链接过期就去服务商后台重新复制一条导入。</p></details>
+  <details><summary>文件发不出去？</summary><p>失败会明确提示原因，草稿还在。检查网络和节点后重试；大文件建议等 Wi-Fi 稳定再发。</p></details>
+  <details><summary>换手机数据怎么搬？</summary><p>旧手机导出 .maam 备份，新手机导入即可；两台都在手边也可以用局域网扫码同步。</p></details>
+  <details><summary>鸿蒙能装吗？</summary><p>鸿蒙 NEXT 暂不支持，旧鸿蒙可以装安卓 APK。</p></details>
+  <div class="btns">
+    <a class="btn" href="index.html#download">去下载</a>
+    <a class="btn ghost" href="index.html">回官网首页</a>
+  </div>
+  <p style="text-align:center;color:var(--muted);margin-top:14px">还有问题？乐何开源项目社区 QQ 群 <b>1101166722</b></p>
+</section>
+
+<footer>
+  <div>云澜 Muse · LeHe 的开源项目</div>
+  <div style="margin:10px 0">
+    <a href="index.html">官网首页</a>
+    <a href="https://github.com/LeHe45/multi-agent-account-manager">GitHub</a>
+    <a href="https://download.lehe.loc.cc/">下载镜像</a>
+    <a href="projects/index.html">其他项目</a>
+  </div>
+  <div>基于开源项目二次开发 · Apache-2.0 License</div>
+</footer>
+</div>
+</body>
+</html>
