@@ -1,0 +1,37 @@
+name: Sync Android v0.1.4 site
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: External test mirror and update site text
+        run: |
+          set -eux
+          curl -fsSL "https://download.lehe.loc.cc/yunlan-muse/latest.json?ts=$(date +%s)" -o /tmp/latest.json
+          cat /tmp/latest.json
+          SIZE=$(jq -r .platforms.android.size /tmp/latest.json)
+          SHA=$(jq -r .platforms.android.sha256 /tmp/latest.json)
+          URL=$(jq -r .platforms.android.url /tmp/latest.json)
+          echo "SIZE_BYTES=$SIZE SHA256=$SHA URL=$URL"
+          curl -fsSI "$URL" | head -20
+          curl -fL --retry 3 -o /tmp/android.apk "$URL"
+          test "$(stat -c%s /tmp/android.apk)" = "$SIZE"
+          test "$(sha256sum /tmp/android.apk | cut -d' ' -f1)" = "$SHA"
+          unzip -t /tmp/android.apk > /tmp/unzip-test.txt; tail -3 /tmp/unzip-test.txt
+          export MB=$(python3 -c "print(f'{$SIZE/1000000:.1f}')")
+          echo "MB=$MB"
+          perl -i -pe 's/v0\.1\.4 (?:arm64 [^<]*?\x{b7} )?APK \x{76f4}\x{63a5}\x{5b89}\x{88c5}/v0.1.4 arm64 \x{6b63}\x{5f0f}\x{5305} \x{b7} $ENV{MB} MB \x{b7} APK \x{76f4}\x{63a5}\x{5b89}\x{88c5}/g' index.html projects/yunlan-muse.html
+          grep -n 'android.apk' index.html projects/yunlan-muse.html
+          echo "### Android v0.1.4 external test" >> "$GITHUB_STEP_SUMMARY"
+          echo "- size_bytes: $SIZE ($MB MB)" >> "$GITHUB_STEP_SUMMARY"
+          echo "- sha256: $SHA" >> "$GITHUB_STEP_SUMMARY"
+          echo "- url: $URL" >> "$GITHUB_STEP_SUMMARY"
+          git config user.name github-actions
+          git config user.email github-actions@github.com
+          git add index.html projects/yunlan-muse.html
+          git diff --cached --stat
+          if git diff --cached --quiet; then echo 'no change'; else git commit -m "site: sync Yunlan Muse v0.1.4 android arm64 release $MB MB"; git push; fi
