@@ -1,0 +1,32 @@
+name: Update Yunlan Muse v0.1.5 desktop log
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          set -eux
+          python3 - <<'PY'
+          import os
+          entry='<div class="log"><div class="ver"><b>v0.1.5 电脑版</b><span>2026-12-27</span></div><ul><li>Windows / macOS 桌面版 v0.1.5 已构建</li><li>启动与界面截图验证通过，可正常打开使用</li></ul></div>'
+          anchors={'projects/yunlan-muse.html':'<div class="log"><div class="ver"><b>v0.1.4</b>','index.html':'<div class="log"><div class="ver"><b>v0.1.1</b>'}
+          for f,anchor in anchors.items():
+              s=open(f,encoding='utf-8').read()
+              assert anchor in s, f+' anchor missing'
+              if 'v0.1.5 电脑版' not in s:
+                  s=s.replace(anchor,entry+anchor,1)
+                  open(f,'w',encoding='utf-8').write(s)
+              print(f,'done')
+          PY
+          grep -o 'v0.1.5 电脑版' index.html projects/yunlan-muse.html
+          git diff --stat
+      - run: |
+          git config user.name github-actions[bot]
+          git config user.email github-actions[bot]@users.noreply.github.com
+          git add -A
+          git commit -m 'site: Yunlan Muse v0.1.5 desktop changelog' || echo 'nothing to commit'
+          git push
