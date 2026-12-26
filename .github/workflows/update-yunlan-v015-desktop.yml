@@ -1,6 +1,8 @@
-name: Update Yunlan Muse v0.1.5 desktop log
+name: Update Yunlan Muse v0.1.5 desktop cards
 on:
   workflow_dispatch:
+  push:
+    paths: ['.github/workflows/update-yunlan-v015-desktop.yml']
 permissions:
   contents: write
 jobs:
@@ -8,25 +10,39 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: |
-          set -eux
+      - name: Point Windows/macOS cards to v0.1.5 mirror
+        run: |
           python3 - <<'PY'
           import os
-          entry='<div class="ver"><b>v0.1.5 电脑版</b><span>2026-12-27</span></div><ul><li>Windows / macOS 桌面版 v0.1.5 已构建</li><li>启动与界面截图验证通过，可正常打开使用</li></ul></div><div class="log">'
-          anchors={'projects/yunlan-muse.html':'<div class="ver"><b>v0.1.4</b>','index.html':'<div class="ver"><b>v0.1.1</b>'}
-          for f,anchor in anchors.items():
-              s=open(f,encoding='utf-8').read()
-              assert anchor in s, f+' anchor missing'
-              if 'v0.1.5 电脑版' not in s:
-                  s=s.replace(anchor,entry+anchor,1)
-                  open(f,'w',encoding='utf-8').write(s)
-              print(f,'done')
+          pairs = [
+              ('yunlan-muse/v0.1.4/Yunlan-Muse-v0.1.4-windows-setup.exe', 'yunlan-muse/v0.1.5/Yunlan-Muse-v0.1.5-windows-setup.exe'),
+              ('yunlan-muse/v0.1.4/Yunlan-Muse-v0.1.4-macos-universal.dmg', 'yunlan-muse/v0.1.5/Yunlan-Muse-v0.1.5-macos-universal.dmg'),
+              ('Yunlan-Muse-v0.1.4-windows-setup.exe', 'Yunlan-Muse-v0.1.5-windows-setup.exe'),
+              ('Yunlan-Muse-v0.1.4-macos-universal.dmg', 'Yunlan-Muse-v0.1.5-macos-universal.dmg'),
+          ]
+          for f in ['index.html', 'projects/yunlan-muse.html']:
+              if not os.path.exists(f):
+                  continue
+              s = open(f, encoding='utf-8').read()
+              orig = s
+              for a, b in pairs:
+                  s = s.replace(a, b)
+              if s != orig:
+                  open(f, 'w', encoding='utf-8').write(s)
+              print(f, 'updated' if s != orig else 'unchanged')
+          s = open('index.html', encoding='utf-8').read()
+          assert 'yunlan-muse/v0.1.5/Yunlan-Muse-v0.1.5-windows-setup.exe' in s
+          assert 'yunlan-muse/v0.1.5/Yunlan-Muse-v0.1.5-macos-universal.dmg' in s
+          assert 'v0.1.4-windows' not in s and 'v0.1.4-macos' not in s
+          assert 'Yunlan-Muse-v0.1.4-android.apk' in s, 'mobile android card must stay v0.1.4'
+          assert 'Yunlan-Muse-v0.1.4.ipa' in s, 'mobile ios card must stay v0.1.4'
+          print('desktop cards v0.1.5, mobile cards v0.1.4 OK')
           PY
-          grep -o 'v0.1.5 电脑版' index.html projects/yunlan-muse.html
           git diff --stat
-      - run: |
-          git config user.name github-actions[bot]
-          git config user.email github-actions[bot]@users.noreply.github.com
-          git add -A
-          git commit -m 'site: Yunlan Muse v0.1.5 desktop changelog' || echo 'nothing to commit'
+      - name: Commit site update
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html projects/yunlan-muse.html
+          git diff --cached --quiet || git commit -m "site: Yunlan Muse desktop cards to v0.1.5 (mobile stays v0.1.4)"
           git push
