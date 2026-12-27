@@ -1,0 +1,43 @@
+name: api-gateway-changelog-20261228
+on:
+  push:
+    paths: ['.github/workflows/api-gateway-changelog-20261228.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Add API gateway note in plain words
+        run: |
+          python3 - <<'PY'
+          import pathlib
+          anchor = '<li><b>打包前逐页检查过</b>'
+          add = (
+              '<li><b>电脑版带 API 网关</b>：说白了，就是在本机开一个地址，把你已经登录的账号借给别的软件用。那个软件只要支持 OpenAI 的填法，填上页面里给的地址和密钥，就能像调模型一样发消息、收回复，回复还能一个字一个字往外蹦。</li>\n'
+              '<li><b>网关这样用更稳</b>：先打开开关，再勾选要用的账号；能勾的账号才能进网关，多选几个，一个忙或出错时其他账号能顶上。密钥相当于门钥匙，别发给别人；不用了就关掉开关，怀疑泄露了就重置密钥。</li>\n'
+          )
+          for name in ['index.html', 'projects/yunlan-muse.html']:
+              p = pathlib.Path(name)
+              s = p.read_text()
+              if '电脑版带 API 网关' not in s:
+                  assert s.count(anchor) == 1, (name, s.count(anchor))
+                  s = s.replace(anchor, add + anchor, 1)
+              log = s.split('id="changelog"', 1)[1].split('</section>', 1)[0]
+              for good in ['电脑版带 API 网关', '网关这样用更稳', '密钥相当于门钥匙', 'v0.1.5 电脑版']:
+                  assert good in log, (name, good)
+              for bad in ['SHA256', 'latest.json', '三分片', '私有仓', '构建 #']:
+                  assert bad not in log, (name, bad)
+              p.write_text(s)
+              print(name, 'ok')
+          PY
+      - name: Commit
+        run: |
+          git config user.name github-actions[bot]
+          git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+          git add index.html projects/yunlan-muse.html
+          git diff --cached --quiet && echo 'no changes' && exit 0
+          git commit -m 'site: explain API gateway in plain words in changelog'
+          git push
