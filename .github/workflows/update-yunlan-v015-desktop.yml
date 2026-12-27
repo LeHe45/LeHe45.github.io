@@ -10,20 +10,17 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Point Windows/macOS cards to v0.1.5 mirror
+      - name: Sync v0.1.5 desktop size/hash and mobile background note
         run: |
           python3 - <<'PY'
           import os
           pairs = [
-              ('yunlan-muse/v0.1.4/Yunlan-Muse-v0.1.4-windows-setup.exe', 'yunlan-muse/v0.1.5/Yunlan-Muse-v0.1.5-windows-setup.exe'),
-              ('yunlan-muse/v0.1.4/Yunlan-Muse-v0.1.4-macos-universal.dmg', 'yunlan-muse/v0.1.5/Yunlan-Muse-v0.1.5-macos-universal.dmg'),
-              ('Yunlan-Muse-v0.1.4-windows-setup.exe', 'Yunlan-Muse-v0.1.5-windows-setup.exe'),
-              ('Yunlan-Muse-v0.1.4-macos-universal.dmg', 'Yunlan-Muse-v0.1.5-macos-universal.dmg'),
-              ('v0.1.4 桌面安装包', 'v0.1.5 桌面安装包'),
-              ('v0.1.4 桌面应用包', 'v0.1.5 桌面应用包'),
-              ('下载 v0.1.4 安装包', '下载 v0.1.5 安装包'),
-              ('下载 v0.1.4 DMG', '下载 v0.1.5 DMG'),
+              ('26063395', '26036957'),
+              ('77914098', '77902960'),
+              ('99087e5eb3480acdae1ded6d7d5da2da4be66d1a209af2d21a7194fc01327478', '0db4c436b349cbaa93475b6cfbeb833336aca77e152c41756ea8f59e7a2d76db'),
+              ('c19a790cd174533b28def693e0147a9fc51924b6d0942c22107ae34ccae5da57', 'b9338a198b64238b0b7897b8679798f46c55d98fda955cc8fd042cbe89b1ca08'),
           ]
+          note = '<div class="dl-meta">手机端后台说明：苹果 iOS 受系统后台限制，无法长期后台常驻，锁屏或切到后台后连接可能被系统挂起，需回到前台恢复；安卓支持后台常驻，开启后台常驻并允许忽略电池优化后可保持连接。</div>'
           for f in ['index.html', 'projects/yunlan-muse.html']:
               if not os.path.exists(f):
                   continue
@@ -31,17 +28,19 @@ jobs:
               orig = s
               for a, b in pairs:
                   s = s.replace(a, b)
+              if '苹果 iOS 受系统后台限制' not in s and '下载 v0.1.4 IPA</a></div>' in s:
+                  s = s.replace('下载 v0.1.4 IPA</a></div>', '下载 v0.1.4 IPA</a></div>' + note, 1)
               if s != orig:
                   open(f, 'w', encoding='utf-8').write(s)
               print(f, 'updated' if s != orig else 'unchanged')
           s = open('index.html', encoding='utf-8').read()
           assert 'yunlan-muse/v0.1.5/Yunlan-Muse-v0.1.5-windows-setup.exe' in s
           assert 'yunlan-muse/v0.1.5/Yunlan-Muse-v0.1.5-macos-universal.dmg' in s
-          assert 'v0.1.5 桌面安装包' in s and '下载 v0.1.5 DMG' in s
-          assert 'v0.1.4-windows' not in s and 'v0.1.4-macos' not in s
+          assert '26036957' in s and '77902960' in s
+          assert '苹果 iOS 受系统后台限制' in s and '安卓支持后台常驻' in s
           assert 'Yunlan-Muse-v0.1.4-android.apk' in s, 'mobile android card must stay v0.1.4'
           assert 'Yunlan-Muse-v0.1.4.ipa' in s, 'mobile ios card must stay v0.1.4'
-          print('desktop cards v0.1.5, mobile cards v0.1.4 OK')
+          print('desktop v0.1.5 2026-12-28 build, mobile v0.1.4, background note OK')
           PY
           git diff --stat
       - name: Commit site update
@@ -49,6 +48,6 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add index.html projects/yunlan-muse.html
-          git diff --cached --quiet || git commit -m "site: Yunlan Muse desktop cards to v0.1.5 (mobile stays v0.1.4)"
+          git diff --cached --quiet || git commit -m "site: Yunlan Muse v0.1.5 desktop 2026-12-28 rebuild size/hash; iOS background limit vs Android resident note"
           git pull --rebase origin main || true
           git push
