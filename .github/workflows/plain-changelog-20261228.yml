@@ -1,0 +1,64 @@
+name: plain-changelog-20261228
+on:
+  push:
+    paths: ['.github/workflows/plain-changelog-20261228.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Rewrite changelog in plain words
+        run: |
+          python3 - <<'PY'
+          import pathlib, re
+          new = '''<div class="log">
+          <div class="ver"><b>v0.1.5 电脑版</b><span>2026-12-28</span></div>
+          <ul>
+          <li><b>电脑版重新打包好了</b>：Windows 和 macOS 都换上了 12 月 28 日的新安装包，点上面的下载按钮就能下；手机版还是 v0.1.4，这次不用更新。</li>
+          <li><b>修了桌面工具冲突</b>：之前电脑版里有个工具会跟别的工具抢着用、互相影响，现在已经修好。</li>
+          <li><b>打包前逐页检查过</b>：每个页面都打开截图看过，启动和界面显示都正常。装新版之前，记得先在 App 里导出一份备份。</li>
+          </ul>
+          <div class="ver"><b>v0.1.4</b></div>
+          <ul>
+          <li><b>弹窗不再重影</b>：通知弹窗的玻璃效果之前会叠出重影，现在显示干净了。</li>
+          <li><b>跟上了上游更新</b>：带进了上游 v0.9.15 的改动，下面几处修复都在这一版里。</li>
+          <li><b>安卓更稳</b>：修了可能让安卓版突然闪退的问题。</li>
+          <li><b>同网络多账号会提醒</b>：几个账号在同一个网络地址下一起用时，App 会给出提醒，方便你排查。</li>
+          <li><b>附件认得更准</b>：发照片、视频和文件时，能更准确地认出是什么类型。</li>
+          </ul>
+          <div class="ver"><b>v0.1.3</b></div>
+          <ul>
+          <li><b>跟上上游、修了几处毛病</b>：带进了上游的新功能，也顺手修了下面几处。</li>
+          <li><b>弹窗图标修好了</b>：通知弹窗不再显示错图标。</li>
+          <li><b>不用注册登录</b>：账号和设置只存在本地，靠导出备份来保存和恢复。</li>
+          <li><b>额度一屏看全</b>：额度页面不用再上下翻，一眼看完。</li>
+          <li><b>修了变慢的隐患</b>：几处可能让 App 越用越卡的问题已经处理掉。</li>
+          <li><b>四个平台一起更新</b>：Windows、macOS、Android、iOS 都更新到了 v0.1.3。</li>
+          </ul>
+          '''
+          pat = re.compile(r'<div class="log">.*?(?=<div class="ver"><b>v0\.1\.1)', re.S)
+          for name in ['index.html', 'projects/yunlan-muse.html']:
+              p = pathlib.Path(name)
+              s = p.read_text()
+              s2, n = pat.subn(lambda m: new, s, count=1)
+              assert n == 1, (name, n)
+              log = s2.split('id="changelog"', 1)[1].split('</section>', 1)[0]
+              for bad in ['SHA256', 'latest.json', 'bytes', '三分片', '私有仓', '构建 #', '借用冲突', '附件嗅探', '同IP告警', '性能隐患']:
+                  assert bad not in log, (name, bad)
+              assert not re.search(r'[0-9a-f]{40,}', log), name
+              for good in ['电脑版重新打包好了', '修了桌面工具冲突', '弹窗不再重影', '安卓更稳', '不用注册登录', 'v0.1.1']:
+                  assert good in s2, (name, good)
+              p.write_text(s2)
+              print(name, 'ok')
+          PY
+      - name: Commit
+        run: |
+          git config user.name github-actions[bot]
+          git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+          git add index.html projects/yunlan-muse.html
+          git diff --cached --quiet && echo 'no changes' && exit 0
+          git commit -m 'site: changelog in plain words, drop SHA hashes'
+          git push
