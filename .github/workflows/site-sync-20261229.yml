@@ -1,0 +1,42 @@
+name: Site sync 20261229
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/site-sync-20261229.yml']
+permissions:
+  contents: write
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Update download notes to 2026-12-29 hotfix
+        run: |
+          python3 - <<'PY'
+          import pathlib
+          files = ['index.html', 'projects/yunlan-muse.html']
+          card = '<li><b>12 月 29 日热更新</b>：多账号切换不再串号，群聊进度条不再假死闪烁，同步更稳。</li>'
+          ver = ('<div class="ver"><b>v0.1.5 热更新</b><span>2026-12-29</span></div><ul>'
+                 '<li>修多账号切换串号：授权回调必须与登录码对应，安卓页面对齐最新版</li>'
+                 '<li>修群聊进度条假死闪烁</li>'
+                 '<li>同步更稳：Cookie 清理去重、群聊附件合并、同步状态不再带参数链接</li></ul>')
+          for f in files:
+              p = pathlib.Path(f)
+              s = p.read_text()
+              assert '2026-12-28' in s, f
+              s = s.replace('2026-12-28', '2026-12-29')
+              s = s.replace('15.9 MB', '20.3 MB')
+              assert '<ul class="card-notes">' in s, f
+              s = s.replace('<ul class="card-notes">', '<ul class="card-notes">' + card)
+              anchor = '<div class="ver"><b>v0.1.5 四端同步更新</b>'
+              assert anchor in s, f
+              s = s.replace(anchor, ver + anchor, 1)
+              p.write_text(s)
+              print(f, 'ok')
+          PY
+          git config user.name 'github-actions[bot]'
+          git config user.email 'github-actions[bot]@users.noreply.github.com'
+          git add index.html projects/yunlan-muse.html
+          git commit -m '官网说明同步 v0.1.5 2026-12-29 热更新' || echo 'nothing to commit'
+          git push
