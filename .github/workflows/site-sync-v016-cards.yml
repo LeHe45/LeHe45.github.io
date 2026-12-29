@@ -1,0 +1,40 @@
+name: Site sync v0.1.6 cards
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fix card labels
+        run: |
+          python3 - <<'PY'
+          import pathlib
+          p=pathlib.Path('index.html'); s=p.read_text()
+          reps=[
+           ('v0.1.5 桌面安装包','v0.1.6 桌面安装包'),
+           ('下载 v0.1.5 安装包','下载 v0.1.6 安装包'),
+           ('v0.1.5 桌面应用包','v0.1.6 桌面应用包'),
+           ('下载 v0.1.5 DMG','下载 v0.1.6 DMG'),
+           ('v0.1.5 arm64 正式包','v0.1.6 arm64 正式包'),
+           ('下载 v0.1.5 APK','下载 v0.1.6 APK'),
+           ('v0.1.5 未签名 IPA','v0.1.6 未签名 IPA'),
+           ('下载 v0.1.5 IPA','下载 v0.1.6 IPA'),
+           ('v0.1.5 最新更新说明','v0.1.6 最新更新说明'),
+          ]
+          for a,b in reps:
+              assert a in s, a
+              s=s.replace(a,b)
+          note='12 月 29 日 v0.1.6 四端热更新：修复页面变形与滑动问题，补全中文汉化，新增应用内推送，四端同步更新。'
+          s=s.replace('12 月 29 日热更新：多账号切换不再串号', note+' 以下为 v0.1.5 说明：多账号切换不再串号')
+          p.write_text(s)
+          print('cards fixed')
+          PY
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html
+          git diff --cached --quiet || git commit -m "site: v0.1.6 download card labels"
+          git push
