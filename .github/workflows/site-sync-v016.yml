@@ -17,7 +17,7 @@ jobs:
           try:
               data = json.load(urllib.request.urlopen('https://download.lehe.loc.cc/yunlan-muse/latest.json', timeout=30))
               assert data['version'] == '0.1.6', data.get('version')
-              for k, v in data['assets'].items():
+              for k, v in data['platforms'].items():
                   sizes[k] = round(v['size'] / 1000000)
               print('sizes', sizes)
           except Exception as e:
