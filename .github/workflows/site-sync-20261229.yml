@@ -17,15 +17,17 @@ jobs:
           import pathlib
           files = ['index.html', 'projects/yunlan-muse.html']
           card = '<li><b>12 月 29 日热更新</b>：多账号切换不再串号，群聊进度条不再假死闪烁，同步更稳（Cookie 清理去重、群聊附件合并）。</li>'
-          anchor = '<div class="relnotes"><h4>v0.1.5 本次更新</h4><ul>'
+          anchor = '<div class="relnotes"><h4>v0.1.5 最新更新说明 · 2026-12-28</h4><ul>'
+          new_anchor = '<div class="relnotes"><h4>v0.1.5 最新更新说明 · 2026-12-29</h4><ul>' + card
           for f in files:
               p = pathlib.Path(f)
               s = p.read_text()
               assert '2026-12-28' in s, f
+              if f == 'index.html':
+                  assert anchor in s, f
+                  s = s.replace(anchor, new_anchor)
               s = s.replace('2026-12-28', '2026-12-29')
               s = s.replace('15.9 MB', '20.3 MB')
-              assert anchor in s, f
-              s = s.replace(anchor, anchor + card)
               p.write_text(s)
               print(f, 'ok')
           PY
